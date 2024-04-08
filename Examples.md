@@ -34,6 +34,28 @@ BEGIN {
 }
 ```
 
+# Nginx log
+
+Please refer [Configuring Logging](https://docs.nginx.com/nginx/admin-guide/monitoring/logging/) and 
+[Alphabetical index of variables](https://nginx.org/en/docs/varindex.html).
+
+Nginx logging example: 
+
+```
+http {
+    log_format log_simple_format '$remote_addr - $remote_user [$time_local] '
+                           '"$request" $status $body_bytes_sent '
+                           '"$http_referer" "$http_user_agent" "$gzip_ratio"';
+
+    server {
+        gzip on;
+        access_log /spool/logs/nginx-access.log log_simple_format;
+        ...
+    }
+}
+```
+
+
 # Spring Boot log
 
 Log text: `spring.log`
