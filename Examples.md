@@ -76,3 +76,7 @@ Awk with DuckDB:
 ```shell
 $ ./spring-log.awk spring.log | duckdb -c "SELECT * FROM read_csv('/dev/stdin') where thread ='main'"
 ```
+
+# Logback
+
+Please refer [Chapter 6: Logback Layouts](https://logback.qos.ch/manual/layouts.html) for pattern expression.
