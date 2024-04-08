@@ -52,7 +52,7 @@ Awk script: `spring-log.awk`
 
 BEGIN {
    OFS=","
-   print "timestamp", "level", "app_name", "thread", "source", "message"
+   print "timestamp", "level", "app_name", "thread", "logger", "msg"
 }
 
 # skip stacktrace or empty line
