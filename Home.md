@@ -1,1 +1,1 @@
-Welcome to the zawk wiki!
+zawk = AWK + Rust + stdlib
