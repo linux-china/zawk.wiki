@@ -80,3 +80,27 @@ $ ./spring-log.awk spring.log | duckdb -c "SELECT * FROM read_csv('/dev/stdin') 
 # Logback
 
 Please refer [Chapter 6: Logback Layouts](https://logback.qos.ch/manual/layouts.html) for pattern expression.
+
+Logback Pattern: `%date{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n`
+
+Log text: 
+
+```
+16:06:09.031 [main] INFO  chapters.configuration.MyApp1 - Entering application.
+```
+
+Awk script: `logback.awk`
+```
+#!/usr/bin/env zawk -f
+
+BEGIN {
+   OFS=","
+   print "date", "thread", "level", "logger", "msg"
+}
+
+{
+   msg = join_fields(6, NF, " ")
+   print $1, trim($2,"[]"), $3, $4, escape_csv(msg)
+}
+
+```
