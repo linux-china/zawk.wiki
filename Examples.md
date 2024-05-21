@@ -126,3 +126,8 @@ BEGIN {
 }
 
 ```
+
+# remove duplicate lines
+
+- print unique lines: `zawk '!visited[$0]++' demo.txt`
+- print duplicated lines: `zawk 'visited[$0]++' demo.txt`
